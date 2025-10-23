@@ -1,12 +1,15 @@
 <?php
 
-namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+namespace App\Http\Controllers\Web\admin;
+
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class LoginController extends Controller
 {
+
     public function create()
     {
         return view('auth.login');
@@ -15,29 +18,27 @@ class LoginController extends Controller
     public function store(Request $request)
     {
         $credentials = $request->validate([
-            'username' => ['required', 'string', 'alpha_num', 'max:50'],
-            'password' => ['required', 'string', 'between:8,50'],
+            'username' => ['required', 'string'],
+            'password' => ['required', 'string'],
         ]);
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->route('home')
+            return to_route('admin.dashboard')
                 ->with([
-                    'success' => trans('app.loginSuccess'),
+                    'success' => (__('SuccessfullyLoggedIn')),
                 ]);
         }
 
-        return back()
-            ->withErrors([
-                'username' => 'The provided credentials do not match our records.',
-            ])
-            ->onlyInput('username');
+        return back()->withErrors([
+            'error' => 'The provided credentials do not match our records.',
+        ])->onlyInput('username');
     }
 
     public function destroy(Request $request)
     {
-        Auth::logout();
+        Auth::guard('web')->logout();
 
         $request->session()->invalidate();
 
@@ -45,7 +46,7 @@ class LoginController extends Controller
 
         return redirect('/')
             ->with([
-                'success' => trans('app.logoutSuccess'),
+                'success' => (__('SuccessfullyLoggedOut')),
             ]);
     }
 }
