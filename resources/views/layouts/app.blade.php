@@ -11,7 +11,7 @@
 </head>
 
 <body class="bg-light">
-@include('app.nav')
+@include('admin.app.nav')
 @yield('content')
 </body>
 
