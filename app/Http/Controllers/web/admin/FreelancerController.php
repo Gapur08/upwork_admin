@@ -11,11 +11,10 @@ class FreelancerController extends Controller
 {
     public function index()
     {
-        $freelancers = Freelancer::orderBy('id', 'desc')
-            ->get();
+        $freelancers = \App\Models\Freelancer::with('location')
+            ->orderBy('id', 'desc')
+            ->paginate(10); // 👈 paginate, not get()
 
-        return view('admin.freelancer.index')->with([
-            'freelancers' => $freelancers,
-        ]);
+        return view('admin.freelancer.index', compact('freelancers'));
     }
 }

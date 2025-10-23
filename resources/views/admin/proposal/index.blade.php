@@ -1,19 +1,32 @@
-<?php
 @extends('admin.layouts.app')
 
 @section('content')
     <div class="container-xxl">
-        @foreach ($proposals as $proposal)
-            <div class="proposal mb-4 p-3 border rounded">
-                <div><strong>ID:</strong> {{ $proposal->id }}</div>
-                <div><strong>UUID:</strong> {{ $proposal->uuid }}</div>
-                <div><strong>Work ID:</strong> {{ $proposal->work_id }}</div>
-                <div><strong>Freelancer ID:</strong> {{ $proposal->freelancer_id }}</div>
-                <div><strong>Profile ID:</strong> {{ $proposal->profile_id }}</div>
-                <div><strong>Cover Letter:</strong> {{ $proposal->cover_letter }}</div>
-                <div><strong>Status:</strong> {{ $proposal->status }}</div>
-            </div>
-        @endforeach
+        <table class="table table-bordered table-striped">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>UUID</th>
+                <th>Work ID</th>
+                <th>Freelancer ID</th>
+                <th>Profile ID</th>
+                <th>Cover Letter</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach ($proposals as $proposal)
+                <tr>
+                    <td>{{ $proposal->id }}</td>
+                    <td>{{ $proposal->uuid }}</td>
+                    <td>{{ $proposal->work_id }}</td>
+                    <td>{{ $proposal->freelancer_id }}</td>
+                    <td>{{ $proposal->profile_id }}</td>
+                    <td>{{ Str::limit($proposal->cover_letter, 50) }}</td>
+                    <td>{{ $proposal->status }}</td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
     </div>
 @endsection
-

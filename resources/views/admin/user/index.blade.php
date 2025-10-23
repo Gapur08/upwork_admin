@@ -1,24 +1,24 @@
 @extends('admin.layouts.app')
 
 @section('content')
-    <h2>Users</h2>
-    <table class="table table-striped">
-        <thead>
-        <tr>
-            <th>ID</th><th>Name</th><th>Username</th><th>Created</th>
-        </tr>
-        </thead>
-        <tbody>
-        @foreach($users as $user)
+    <div class="container-xxl">
+        <table class="table table-bordered table-striped">
+            <thead>
             <tr>
-                <td>{{ $user->id }}</td>
-                <td>{{ $user->name }}</td>
-                <td>{{ $user->username }}</td>
-                <td>{{ $user->created_at->format('Y-m-d') }}</td>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Username</th>
             </tr>
-        @endforeach
-        </tbody>
-    </table>
-
-    {{ $users->links() }}
+            </thead>
+            <tbody>
+            @foreach ($users as $user)
+                <tr>
+                    <td>{{ $user->id }}</td>
+                    <td>{{ $user->name }}</td>
+                    <td>{{ $user->username }}</td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+    </div>
 @endsection
